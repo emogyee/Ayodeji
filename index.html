@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MyLearn – Personal LMS</title>
+<style>
+:root{--bg:#f4f6fb;--card:#fff;--tx:#1b2333;--mu:#667085;--bd:#e3e8f2;--pr:#4f46e5;--pr2:#eef0ff;--ok:#12a36b;--wr:#e8590c;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1420;--card:#171e2e;--tx:#e8ecf5;--mu:#97a3ba;--bd:#26304a;--pr:#8b85ff;--pr2:#232a4a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1420;--card:#171e2e;--tx:#e8ecf5;--mu:#97a3ba;--bd:#26304a;--pr:#8b85ff;--pr2:#232a4a;color-scheme:dark}
+*{box-sizing:border-box}html,body{margin:0}body{background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.app{display:flex;min-height:100vh}
+aside{width:220px;background:var(--card);border-right:1px solid var(--bd);padding:18px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:4px}
+.logo{font-weight:800;font-size:19px;padding:4px 10px 16px;color:var(--pr)}
+aside button.nav{all:unset;cursor:pointer;padding:10px 12px;border-radius:10px;color:var(--mu);font-weight:600;display:flex;gap:10px}
+aside button.nav.on{background:var(--pr2);color:var(--pr)}
+main{flex:1;padding:24px;max-width:980px;margin:0 auto;width:100%}
+h1{margin:0 0 2px;font-size:24px}h2{font-size:16px;margin:0 0 12px}.sub{color:var(--mu);margin:0 0 20px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:16px;margin-bottom:14px}
+.stat b{display:block;font-size:26px}.stat span{color:var(--mu);font-size:13px}
+.bars{display:flex;align-items:flex-end;gap:8px;height:130px}.bars div{flex:1;text-align:center;font-size:11px;color:var(--mu);display:flex;flex-direction:column;justify-content:flex-end;height:100%}
+.bars i{display:block;background:var(--pr);border-radius:6px 6px 0 0;min-height:3px}
+.pb{height:8px;background:var(--pr2);border-radius:8px;overflow:hidden}.pb i{display:block;height:100%;background:var(--pr)}
+input,select{font:inherit;padding:9px 11px;border:1px solid var(--bd);border-radius:9px;background:var(--bg);color:var(--tx);min-width:0}
+.btn{font:inherit;font-weight:600;border:0;border-radius:9px;padding:9px 14px;background:var(--pr);color:#fff;cursor:pointer}
+.btn.g{background:var(--pr2);color:var(--pr)}.btn.r{background:transparent;color:var(--wr);padding:4px 8px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.row>input{flex:1;min-width:110px}
+.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--bd)}.item:first-child{border-top:0}
+.item small{color:var(--mu)}.timer{font-size:40px;font-weight:800;font-variant-numeric:tabular-nums}
+.dots{display:flex;gap:5px}.dots button{all:unset;cursor:pointer;width:26px;height:26px;border-radius:7px;background:var(--pr2);color:var(--mu);font-size:10px;text-align:center;line-height:26px}.dots button.on{background:var(--ok);color:#fff}
+.done{text-decoration:line-through;color:var(--mu)}
+@media(max-width:720px){aside{position:fixed;bottom:0;left:0;right:0;top:auto;width:100%;height:auto;flex-direction:row;justify-content:space-around;z-index:5;border-right:0;border-top:1px solid var(--bd);padding:6px 4px calc(6px + env(safe-area-inset-bottom,0px))}.logo{display:none}aside button.nav{flex-direction:column;align-items:center;gap:0;padding:6px 8px;font-size:11px}main{padding:16px 14px 90px}}
+#lg{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px;overflow:auto}.lbox{width:100%;max-width:380px;background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:28px 24px;text-align:center}.lbox input{width:100%;margin-bottom:10px}.lgo{font-size:40px}.err{color:var(--wr);min-height:20px;font-size:13px;margin-bottom:8px}.lnk{all:unset;cursor:pointer;color:var(--pr);font-size:13px;margin-top:14px;display:inline-block}
+#lg{background:radial-gradient(circle at 50% 0%,#1d2540 0,#0a0d18 55%,#05060b 100%)}.lbox{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(212,175,55,.45);box-shadow:0 20px 60px rgba(0,0,0,.6),0 0 40px rgba(212,175,55,.12);backdrop-filter:blur(14px);padding:38px 28px;color:#f3ead2}.lbr{font-family:Georgia,'Times New Roman',serif;font-size:30px;letter-spacing:.35em;text-indent:.35em;background:linear-gradient(90deg,#b8902f,#f7e29a,#b8902f);-webkit-background-clip:text;background-clip:text;color:transparent;margin:6px 0 2px}.ltag{font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:#a99a6b;margin-bottom:22px}.lbox .sub{color:#c9bf9c;font-family:Georgia,serif;font-style:italic;margin-bottom:22px}.lbox input{background:rgba(255,255,255,.06);border:1px solid rgba(212,175,55,.3);color:#f3ead2;padding:13px 14px;border-radius:10px}.lbox input::placeholder{color:#8f8668}.lbox input:focus{outline:none;border-color:#e6c65c;box-shadow:0 0 0 3px rgba(230,198,92,.18)}.lbox .btn{background:linear-gradient(135deg,#b8902f,#f1d97c 50%,#b8902f);color:#2a2008;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:13px;border-radius:10px;margin-top:4px}.lbox .lnk{color:#d8bd63}.lbox .err{color:#ff9b7a}
+body{background:radial-gradient(circle at 0 0,rgba(99,102,241,.16),transparent 42%),radial-gradient(circle at 100% 100%,rgba(236,72,153,.14),transparent 42%),var(--bg);background-attachment:fixed}.card{box-shadow:0 2px 12px rgba(99,102,241,.1)}main h1{background:linear-gradient(90deg,#6366f1,#ec4899,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent}.logo{background:linear-gradient(90deg,#6366f1,#ec4899);-webkit-background-clip:text;background-clip:text;color:transparent}aside button.nav.on{background:linear-gradient(135deg,#6366f1,#ec4899);color:#fff}.btn{background:linear-gradient(135deg,#6366f1,#8b5cf6)}.stat{color:#fff;border:0}.stat span{color:rgba(255,255,255,.9)}.grid>.stat:nth-child(4n+1){background:linear-gradient(135deg,#6366f1,#8b5cf6)}.grid>.stat:nth-child(4n+2){background:linear-gradient(135deg,#f97316,#ec4899)}.grid>.stat:nth-child(4n+3){background:linear-gradient(135deg,#10b981,#06b6d4)}.grid>.stat:nth-child(4n+4){background:linear-gradient(135deg,#3b82f6,#6366f1)}.stat .pb{background:rgba(255,255,255,.3)}.stat .pb i{background:#fff}.bars i{background:linear-gradient(180deg,#ec4899,#6366f1)}.quote{background:linear-gradient(135deg,#f59e0b,#ec4899);color:#fff;border:0;font:600 17px/1.5 Georgia,serif;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.quote .btn{background:rgba(255,255,255,.25);color:#fff;font-family:system-ui,sans-serif;font-size:13px}
+.cm{max-height:45vh;overflow:auto;margin-bottom:10px}.m{padding:9px 12px;border-radius:12px;margin-bottom:8px;max-width:92%;font-size:14px}.m.u{background:#6366f1;color:#fff;margin-left:auto}.m.a{background:var(--pr2)}
+</style></head><body>
+<div class="app"><aside id="nav"></aside><main id="main"></main></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script>
+var V=[["dash","🏠","Home"],["courses","📚","Courses"],["read","📖","Reading"],["habits","✅","Habits"],["tasks","📝","Tasks"],["ai","🤖","Assistant"]];
+var C0=[["CHM 101","General Chemistry 1",2],["CHM 107","General Practical Chemistry I",1],["GET 101","Engineer in Society",1],["GST 111","Communication in English",2],["MCE 101","Introduction to Mechatronics Engineering",2],["MTH 103","Elementary Mathematics III: Vectors, Geometry and Dynamics",2],["PHY 101","General Physics I",2],["PHY 107","General Practical Physics I",1],["SUN-GST 001","Introduction to Artificial Intelligence & Machine Learning",2],["SUN-MCE 103","Clean and Renewable Energy Systems",2],["SUN-MTH 113","Elementary Mathematics III: Vectors, Geometry and Dynamics",2]].map(function(a,i){return{id:i+1,code:a[0],n:a[1],u:a[2],t:12,d:0}});
+var S={v:2,name:"Learner",goal:30,courses:C0,logs:[],habits:[{id:1,n:"Read 20 minutes",days:[]},{id:2,n:"Review notes",days:[]}],tasks:[]};
+try{var raw=localStorage.getItem("mylms");if(raw)S=JSON.parse(raw)}catch(e){}
+if(!S.v){S.v=2;S.courses=C0}
+if(!S.w){S.w=1;S.name="Ayodeji"}
+function save(){try{localStorage.setItem("mylms",JSON.stringify(S))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function ds(d){var o=d.getTimezoneOffset();return new Date(d-o*60000).toISOString().slice(0,10)}
+function today(){return ds(new Date())}
+function back(n){var d=new Date();d.setDate(d.getDate()-n);return ds(d)}
+function minOn(d){return S.logs.filter(function(l){return l.d==d}).reduce(function(a,l){return a+l.min},0)}
+function streak(){var n=0,i=minOn(today())>0?0:1;while(minOn(back(i))>0){n++;i++}return n}
+var cur=(location.hash||"#dash").slice(1);if(!V.some(function(v){return v[0]==cur}))cur="dash";
+var tm=null,t0=0,tt="";
+function go(v){cur=v;location.hash=v;draw()}
+window.addEventListener("hashchange",function(){var h=location.hash.slice(1);if(V.some(function(v){return v[0]==h})&&h!=cur){cur=h;draw()}});
+function pb(p){return'<div class="pb"><i style="width:'+Math.min(100,p)+'%"></i></div>'}
+function draw(){if(!sess())return;
+ document.getElementById("nav").innerHTML='<div class="logo">🎓 MyLearn</div>'+V.map(function(v){return'<button class="nav'+(v[0]==cur?" on":"")+'" onclick="go(\''+v[0]+'\')"><span>'+v[1]+'</span>'+v[2]+'</button>'}).join("");
+ document.getElementById("nav").insertAdjacentHTML("beforeend",'<button class="nav" onclick="out()" style="margin-top:auto"><span>🚪</span>Log out</button>');
+ var m=document.getElementById("main");m.innerHTML=R[cur]();
+}
+var R={
+ai:function(){return'<h1>Study Assistant 🤖</h1><p class="sub">Ask anything while you read. Paste a paragraph for a clearer explanation.</p>'+chatBox()},
+dash:function(){
+ var w=0,pg=0,days=[],mx=1,i;for(i=6;i>=0;i--){var x=minOn(back(i));days.push([back(i),x]);w+=x;if(x>mx)mx=x}
+ S.logs.forEach(function(l){pg+=l.pages});
+ var tm_=minOn(today()),tk=S.tasks.filter(function(t){return!t.done}).length;
+ var cp=S.courses.length?Math.round(S.courses.reduce(function(a,c){return a+c.d/c.t},0)/S.courses.length*100):0;
+ var hb=S.habits.filter(function(h){return h.days.indexOf(today())>-1}).length;
+ return'<h1>Welcome, '+esc(S.name)+' 👋</h1><p class="sub">'+new Date().toDateString()+'</p>'+qb()+'<div class="grid"><div class="card stat"><b>🔥 '+streak()+'</b><span>day reading streak</span></div><div class="card stat"><b>'+tm_+' / '+S.goal+'</b><span>minutes read today</span>'+pb(tm_/S.goal*100)+'</div><div class="card stat"><b>'+pg+'</b><span>total pages read</span></div><div class="card stat"><b>'+cp+'%</b><span>avg course progress</span></div></div><div class="card"><h2>Reading time – last 7 days ('+w+' min)</h2><div class="bars">'+days.map(function(d){return'<div><i style="height:'+Math.round(d[1]/mx*100)+'%"></i>'+new Date(d[0]+"T12:00").toLocaleDateString("en",{weekday:"short"})+'</div>'}).join("")+'</div></div><div class="grid"><div class="card stat"><b>'+tk+'</b><span>open tasks</span></div><div class="card stat"><b>'+hb+' / '+S.habits.length+'</b><span>habits done today</span></div></div><div class="card"><h2>Settings</h2><div class="row"><input id="nm" value="'+esc(S.name)+'" placeholder="Your name"><input id="gl" type="number" min="1" value="'+S.goal+'" style="max-width:110px" title="Daily goal (min)"><button class="btn" onclick="setS()">Save</button><button class="btn g" onclick="tg()">Toggle theme</button></div></div>'},
+courses:function(){
+ if(openC)return detail();
+ return'<h1>My Courses</h1><p class="sub">2026/2027 session · First Semester · '+S.courses.reduce(function(a,c){return a+(c.u||0)},0)+' registered units</p><div class="card"><div class="row"><input id="cc" placeholder="Code" style="max-width:110px"><input id="cn" placeholder="Course title"><input id="cu" type="number" min="1" placeholder="Units" style="max-width:80px"><input id="ct" type="number" min="1" placeholder="Lessons" style="max-width:90px"><button class="btn" onclick="addC()">Add</button></div></div>'+S.courses.map(function(c,i){var p=Math.round(c.d/c.t*100);return'<div class="card" style="border-left:6px solid hsl('+(i*37%360)+',75%,55%)"><div class="item" style="border:0;padding-top:0"><div><b>'+esc(c.code||"")+' · '+esc(c.n)+'</b><br><small>'+(c.u||0)+' unit'+(c.u>1?"s":"")+' · '+c.d+' of '+c.t+' lessons · '+p+'%</small></div><div class="row"><button class="btn g" onclick="lesson('+c.id+',-1)">−</button><button class="btn g" onclick="openC='+c.id+';draw()">📄 PDFs</button><button class="btn" onclick="lesson('+c.id+',1)">+ Lesson</button><button class="btn r" onclick="delC('+c.id+')">Delete</button></div></div>'+pb(p)+'</div>'}).join("")||'<p class="sub">No courses yet.</p>'},
+read:function(){
+ var rows=S.logs.slice().reverse().slice(0,30);
+ return'<h1>Reading Tracker</h1><p class="sub">Time your sessions or log them by hand.</p>'+qb()+'<div class="card"><h2>Reading timer</h2><div class="timer" id="tv">'+fmt()+'</div><div class="row" style="margin-top:10px"><input id="tt" placeholder="What are you reading?" value="'+esc(tt)+'"><button class="btn" onclick="toggleT()">'+(tm?"Stop &amp; save":"Start")+'</button></div></div><div class="card"><h2>Log manually</h2><div class="row"><input id="lt" placeholder="Book / article"><input id="lp" type="number" min="0" placeholder="Pages" style="max-width:90px"><input id="lm" type="number" min="1" placeholder="Minutes" style="max-width:100px"><button class="btn" onclick="addL()">Add</button></div></div><div class="card"><h2>History</h2>'+(rows.map(function(l,i){return'<div class="item"><div><b>'+esc(l.title)+'</b><br><small>'+l.d+' · '+l.min+' min · '+l.pages+' pages</small></div><button class="btn r" onclick="delL('+(S.logs.length-1-i)+')">Delete</button></div>'}).join("")||'<small>No sessions logged yet.</small>')+'</div>'},
+habits:function(){
+ return'<h1>Habits</h1><p class="sub">Tap a day to mark it done.</p><div class="card"><div class="row"><input id="hn" placeholder="New habit"><button class="btn" onclick="addH()">Add</button></div></div>'+S.habits.map(function(h){var ds_=[];for(var i=6;i>=0;i--)ds_.push(back(i));return'<div class="card"><div class="item" style="border:0;padding-top:0"><b>'+esc(h.n)+'</b><button class="btn r" onclick="delH('+h.id+')">Delete</button></div><div class="dots">'+ds_.map(function(d){return'<button class="'+(h.days.indexOf(d)>-1?"on":"")+'" onclick="hab('+h.id+',\''+d+'\')">'+new Date(d+"T12:00").toLocaleDateString("en",{weekday:"narrow"})+'</button>'}).join("")+'</div></div>'}).join("")},
+tasks:function(){
+ return'<h1>Tasks &amp; Assignments</h1><p class="sub">Keep deadlines in one place.</p><div class="card"><div class="row"><input id="kt" placeholder="Task"><input id="kd" type="date"><button class="btn" onclick="addK()">Add</button></div></div><div class="card">'+(S.tasks.slice().sort(function(a,b){return(a.done-b.done)||String(a.due||"9").localeCompare(String(b.due||"9"))}).map(function(t){return'<div class="item"><label class="row"><input type="checkbox" '+(t.done?"checked":"")+' onchange="chk('+t.id+')" style="min-width:0;flex:none"><span class="'+(t.done?"done":"")+'">'+esc(t.t)+'</span></label><span><small>'+(t.due||"")+'</small><button class="btn r" onclick="delK('+t.id+')">Delete</button></span></div>'}).join("")||'<small>Nothing to do – nice!</small>')+'</div>'}
+};
+function v(id){return document.getElementById(id).value.trim()}
+function id_(){return Date.now()+Math.floor(Math.random()*999)}
+function setS(){S.name=v("nm")||"Learner";S.goal=Math.max(1,+v("gl")||30);save();draw()}
+function tg(){var r=document.documentElement,d=r.getAttribute("data-theme")||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");r.setAttribute("data-theme",d=="dark"?"light":"dark")}
+function addC(){var c=v("cc"),n=v("cn"),u=+v("cu")||1,t=+v("ct")||12;if(!n)return;S.courses.push({id:id_(),code:c.toUpperCase(),n:n,u:u,t:t,d:0});save();draw()}
+function lesson(i,x){S.courses.forEach(function(c){if(c.id==i)c.d=Math.max(0,Math.min(c.t,c.d+x))});save();draw()}
+function delC(i){if(!confirm("Delete this course?"))return;fList(i).then(function(a){a.forEach(function(f){fDel(f.id)})}).catch(function(){});S.courses=S.courses.filter(function(c){return c.id!=i});save();draw()}
+function addL(){var t=v("lt"),m=+v("lm"),p=+v("lp")||0;if(!t||m<1)return;S.logs.push({d:today(),title:t,pages:p,min:m});save();draw()}
+function delL(i){S.logs.splice(i,1);save();draw()}
+function fmt(){var s=tm?Math.floor((Date.now()-t0)/1000):0,p=function(n){return String(n).padStart(2,"0")};return p(Math.floor(s/3600))+":"+p(Math.floor(s%3600/60))+":"+p(s%60)}
+function toggleT(){
+ if(!tm){tt=v("tt");t0=Date.now();tm=setInterval(function(){var e=document.getElementById("tv");if(e)e.textContent=fmt()},1000);draw();return}
+ var mins=Math.max(1,Math.round((Date.now()-t0)/60000));clearInterval(tm);tm=null;
+ S.logs.push({d:today(),title:v("tt")||"Reading session",pages:0,min:mins});tt="";save();draw()}
+function addH(){var n=v("hn");if(!n)return;S.habits.push({id:id_(),n:n,days:[]});save();draw()}
+function delH(i){S.habits=S.habits.filter(function(h){return h.id!=i});save();draw()}
+function hab(i,d){S.habits.forEach(function(h){if(h.id==i){var k=h.days.indexOf(d);k>-1?h.days.splice(k,1):h.days.push(d)}});save();draw()}
+function addK(){var t=v("kt");if(!t)return;S.tasks.push({id:id_(),t:t,due:v("kd"),done:false});save();draw()}
+function chk(i){S.tasks.forEach(function(t){if(t.id==i)t.done=!t.done});save();draw()}
+function delK(i){S.tasks=S.tasks.filter(function(t){return t.id!=i});save();draw()}
+var AK="mylms_auth",IN=false;
+function getA(){try{return JSON.parse(localStorage.getItem(AK))}catch(e){return null}}
+function setA(a){try{localStorage.setItem(AK,JSON.stringify(a))}catch(e){}}
+function sess(){if(IN)return true;try{return sessionStorage.getItem("mylms_in")=="1"&&!!getA()}catch(e){return false}}
+function setSess(x){IN=x;try{x?sessionStorage.setItem("mylms_in","1"):sessionStorage.removeItem("mylms_in")}catch(e){}}
+function hash(s){var b=new TextEncoder().encode("mylms:"+s);if(window.crypto&&crypto.subtle)return crypto.subtle.digest("SHA-256",b).then(function(r){return Array.prototype.map.call(new Uint8Array(r),function(x){return x.toString(16).padStart(2,"0")}).join("")});var h=5381;for(var i=0;i<s.length;i++)h=(h*33)^s.charCodeAt(i);return Promise.resolve("x"+(h>>>0))}
+function lg(){var a=getA(),o=document.getElementById("lg");if(!o){o=document.createElement("div");o.id="lg";document.body.appendChild(o)}
+ document.querySelector(".app").style.display="none";var k=' onkeydown="if(event.key==\'Enter\')doL()"';
+ o.innerHTML='<div class="lbox"><div class="lgo">🎓</div><div class="lbr">MYLEARN</div><div class="ltag">Private Learning Portal</div><p class="sub">'+(a?"Sign in to your learning portal":"Create your account to get started")+'</p>'+(a?"":'<input id="ln" value="Ayodeji" placeholder="Your name"'+k+'>')+'<input id="lp1" type="password" placeholder="Password"'+k+'>'+(a?"":'<input id="lp2" type="password" placeholder="Confirm password"'+k+'>')+'<div id="le" class="err"></div><button class="btn" style="width:100%" onclick="doL()">'+(a?"Sign in":"Create account")+'</button>'+(a?'<br><button class="lnk" onclick="rst()">Forgot password? Reset portal</button>':"")+'</div>'}
+function doL(){var a=getA(),p=v("lp1"),e=document.getElementById("le");
+
+ if(!a){var n=v("ln"),p2=v("lp2");if(!n){e.textContent="Enter your name.";return}if(p.length<6){e.textContent="Password must be at least 6 characters.";return}if(p!=p2){e.textContent="Passwords do not match.";return}
+  hash(p).then(function(h){setA({n:n,h:h});S.name=n;save();enter()});return}
+ hash(p).then(function(h){if(h==a.h)enter();else e.textContent="Incorrect password."})}
+ 
+function enter(){setSess(true);var o=document.getElementById("lg");if(o)o.remove();document.querySelector(".app").style.display="";draw()}
+function out(){if(tm){clearInterval(tm);tm=null}setSess(false);document.getElementById("main").innerHTML="";lg()}
+function rst(){if(!confirm("This erases your account and ALL portal data. Continue?"))return;try{localStorage.removeItem(AK);localStorage.removeItem("mylms");sessionStorage.removeItem("mylms_in")}catch(e){}location.reload()}
+var Q=["Small steps every day still take you far.","Discipline is choosing what you want most over what you want now.","Today’s pages are tomorrow’s power.","You don’t have to be great to start, but you have to start to be great.","Every page you read is a step toward the person you’re becoming.","Hard work on your books today builds the life you dream of tomorrow.","Don’t stop when you’re tired. Stop when you’re done.","The expert in anything was once a beginner.","Focus for 25 minutes. Future you will say thank you.","Knowledge is the one investment nobody can take from you.","One more chapter. One more concept. One step closer.","Consistency beats intensity, every single time.","Dream big, read daily, work hard, stay humble.","You’re building something great, one page at a time."],qi=Math.floor(Date.now()/864e5)%Q.length;
+function qb(){return'<div class="card quote"><span>“'+Q[qi]+'”</span><button class="btn" onclick="nq()">New quote ↻</button></div>'}
+function nq(){qi=(qi+1)%Q.length;draw()}
+var openC=null,rv={};
+function dbo(){return new Promise(function(ok,no){try{var r=indexedDB.open("mylms_files",1);r.onupgradeneeded=function(){r.result.createObjectStore("m",{keyPath:"id"});r.result.createObjectStore("b",{keyPath:"id"})};r.onsuccess=function(){ok(r.result)};r.onerror=function(){no(r.error)}}catch(e){no(e)}})}
+function req(st,mode,fn){return dbo().then(function(db){return new Promise(function(ok,no){var q=fn(db.transaction(st,mode).objectStore(st));q.onsuccess=function(){ok(q.result)};q.onerror=function(){no(q.error)}})})}
+function fList(cid){return req("m","readonly",function(s){return s.getAll()}).then(function(a){return a.filter(function(x){return x.cid==cid})})}
+function fPut(m,b){return req("b","readwrite",function(s){return s.put({id:m.id,buf:b})}).then(function(){return req("m","readwrite",function(s){return s.put(m)})})}
+function fDel(id){return req("b","readwrite",function(s){return s.delete(id)}).then(function(){return req("m","readwrite",function(s){return s.delete(id)})})}
+function detail(){var c=S.courses.filter(function(x){return x.id==openC})[0];if(!c){openC=null;return R.courses()}
+ setTimeout(lf,0);
+ return'<button class="btn g" onclick="openC=null;rv={};draw()">← Courses</button><h1 style="margin-top:12px">'+esc(c.code||"")+'</h1><p class="sub">'+esc(c.n)+'</p><div class="card"><h2>📄 Course Files</h2><div class="row"><input type="file" id="pf" accept=".pdf,.ppt,.pptx,.doc,.docx,.xls,.xlsx,.txt,.png,.jpg,.jpeg" multiple><button class="btn" onclick="upl()">Upload</button></div><p class="sub" id="pm" style="margin:8px 0 0;font-size:13px">PDFs are saved privately in this browser.</p></div><div class="card"><div id="fl">Loading…</div></div><div id="vw"></div>'}
+function lf(){var el=document.getElementById("fl");if(!el)return;fList(openC).then(function(a){if(!a.length){el.innerHTML="<small>No PDFs yet. Upload your first one above.</small>";return}el.innerHTML=a.map(function(f){return'<div class="item"><div><b>📕 '+esc(f.name)+'</b><br><small>'+(f.size/1048576).toFixed(1)+' MB · page '+(f.page||1)+(f.pages?' of '+f.pages:'')+'</small></div><div class="row">'+(/\.pdf$/i.test(f.name)?'<button class="btn" data-i="'+f.id+'" onclick="rd(this.dataset.i)">Read</button><button class="btn g" data-i="'+f.id+'" onclick="ob(this.dataset.i)">Open</button>':'<button class="btn" data-i="'+f.id+'" onclick="ob(this.dataset.i)">Download</button>')+'<button class="btn r" data-i="'+f.id+'" onclick="df(this.dataset.i)">Delete</button></div></div>'}).join("")}).catch(function(){el.textContent="Saving files isn’t available in this browser."})}
+function upl(){var fi=document.getElementById("pf"),m=document.getElementById("pm"),fs=Array.prototype.slice.call(fi.files);if(!fs.length){m.textContent="Choose one or more files first.";return}
+ m.textContent="Saving…";var cid=openC;
+ fs.reduce(function(p,f){return p.then(function(){return f.arrayBuffer().then(function(b){return fPut({id:""+id_(),cid:cid,name:f.name,size:f.size,page:1},b)})})},Promise.resolve()).then(function(){m.textContent=fs.some(function(f){return!/\.pdf$/i.test(f.name)})?"Saved ✓ Only PDFs open in the reader. Use Download for other files, or save your slides as PDF to read them here.":"Saved ✓";fi.value="";lf()}).catch(function(){m.textContent="Couldn’t save. Your browser may be out of space."})}
+function df(id){if(!confirm("Delete this PDF?"))return;fDel(id).then(function(){if(rv.id==id){rv={};document.getElementById("vw").innerHTML=""}lf()})}
+function ob(id){Promise.all([req("m","readonly",function(s){return s.get(id)}),req("b","readonly",function(s){return s.get(id)})]).then(function(r){var m=r[0],pdf=/\.pdf$/i.test(m.name),u=URL.createObjectURL(new Blob([r[1].buf],{type:pdf?"application/pdf":"application/octet-stream"}));if(pdf){if(!window.open(u,"_blank"))document.getElementById("pm").textContent="Your browser blocked the new tab. Use Read instead.";return}var a=document.createElement("a");a.href=u;a.download=m.name;document.body.appendChild(a);a.click();a.remove()})}
+function rd(id){var w=document.getElementById("vw");if(!window.pdfjsLib){w.innerHTML='<div class="card">The PDF reader couldn’t load. Check your internet connection and reopen this page.</div>';return}
+ pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";w.innerHTML='<div class="card">Opening…</div>';
+ Promise.all([req("m","readonly",function(s){return s.get(id)}),req("b","readonly",function(s){return s.get(id)})]).then(function(r){var m=r[0];return pdfjsLib.getDocument({data:new Uint8Array(r[1].buf)}).promise.then(function(d){rv={id:id,m:m,d:d,n:Math.min(m.page||1,d.numPages),t0:Date.now(),seen:{}};m.pages=d.numPages;w.innerHTML='<div class="card"><div class="row" style="justify-content:space-between"><b>'+esc(m.name)+'</b><button class="btn g" onclick="cl()">Close &amp; log time</button></div><div class="row" style="margin:10px 0"><button class="btn g" onclick="pg(-1)">◀ Prev</button><span id="pn"></span><button class="btn g" onclick="pg(1)">Next ▶</button></div><div style="overflow:auto;border:1px solid var(--bd);border-radius:10px;background:#888"><canvas id="cv" style="display:block;width:100%"></canvas></div></div>'+chatBox();CH=[];var cc=S.courses.filter(function(x){return x.id==openC})[0];CTX="the course "+(cc?cc.code+" "+cc.n:"")+", reading the PDF "+m.name;pr();w.scrollIntoView({behavior:"smooth"})})}).catch(function(){w.innerHTML='<div class="card">Couldn’t open this PDF. It may be damaged or password-protected.</div>'})}
+function pr(){var d=rv.d;d.getPage(rv.n).then(function(p){var cv=document.getElementById("cv");if(!cv)return;var w=cv.parentNode.clientWidth||600,v0=p.getViewport({scale:1}),sc=Math.min(3,w/v0.width*(window.devicePixelRatio||1)),v=p.getViewport({scale:sc});cv.width=v.width;cv.height=v.height;p.render({canvasContext:cv.getContext("2d"),viewport:v});rv.seen[rv.n]=1;document.getElementById("pn").textContent="Page "+rv.n+" / "+d.numPages;rv.m.page=rv.n;req("m","readwrite",function(s){return s.put(rv.m)})})}
+function pg(x){var n=rv.n+x;if(n<1||n>rv.d.numPages)return;rv.n=n;pr()}
+function cl(){var mins=Math.round((Date.now()-rv.t0)/60000),np=Object.keys(rv.seen).length;if(mins>=1){S.logs.push({d:today(),title:rv.m.name,pages:np,min:mins});save()}rv={};document.getElementById("vw").innerHTML="";lf()}
+var CH=[],CTX="general university study help",busy=false;
+function cmHTML(){return CH.length?CH.map(function(m){return'<div class="m '+m.r+'">'+esc(m.c).replace(/\n/g,"<br>")+'</div>'}).join(""):'<div class="m a">Hi '+esc(S.name)+' 👋 I’m your study assistant. Ask me to explain a topic, quiz you, or summarise text you paste. When a PDF is open, I can see the page you are on.</div>'}
+function chatBox(){return'<div class="card"><h2>🤖 Study Assistant</h2><div id="cm" class="cm">'+cmHTML()+'</div><div class="row"><textarea id="ci" rows="2" placeholder="Ask a question or paste a paragraph…" style="flex:1;min-width:140px;font:inherit;padding:9px;border:1px solid var(--bd);border-radius:9px;background:var(--bg);color:var(--tx)"></textarea><button class="btn" onclick="ask()">Ask</button></div></div>'}
+function upd(){var e=document.getElementById("cm");if(e){e.innerHTML=cmHTML();e.scrollTop=e.scrollHeight}}
+function pageText(){if(!rv||!rv.d)return Promise.resolve("");return rv.d.getPage(rv.n).then(function(p){return p.getTextContent()}).then(function(tc){return tc.items.map(function(i){return i.str}).join(" ").slice(0,6000)}).catch(function(){return""})}
+function ask(){var t=v("ci");if(!t||busy)return;CH.push({r:"u",c:t});var a={r:"a",c:"Thinking…"};CH.push(a);document.getElementById("ci").value="";busy=true;upd();
+ pageText().then(function(pt){var n=CH.length-2,msgs=CH.slice(0,-1).map(function(m,i){return{role:m.r=="u"?"user":"assistant",content:(i==0?"[Instructions: You are a friendly, clear study tutor helping a university engineering student named "+S.name+". Context: "+CTX+". Explain simply with short examples, keep answers concise, and offer to quiz him. If he pasted text or page text, base your answer on it.]\n\n":"")+m.c+(i==n&&pt?"\n\n[Text of the PDF page he is reading now: "+pt+"]":"")}});
+  return (window.claude?claude.use("sample"):Promise.resolve(null)).then(function(sm){if(!sm){a.c="The AI assistant isn’t available in this view. Open the portal link directly in your browser and allow it when asked.";busy=false;upd();return}
+   return sm(msgs,{cache:false,onText:function(x){a.c=x.text;upd()}}).then(function(r){a.c=r.text;busy=false;upd()})})}).catch(function(e){a.c="Sorry, I couldn’t answer that ("+((e&&e.message)||"error")+"). Try again in a moment.";busy=false;upd()})}
+if(sess())draw();else lg();
+</script></body></html>
